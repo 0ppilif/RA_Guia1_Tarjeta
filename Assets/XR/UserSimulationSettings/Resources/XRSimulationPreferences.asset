@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: XRSimulationPreferences
   m_EditorClassIdentifier: Unity.XR.Simulation::UnityEngine.XR.Simulation.XRSimulationPreferences
   m_HasInputActionUpgrade: 1
-  m_EnvironmentPrefab: {fileID: 0}
+  m_EnvironmentPrefab: {fileID: 2169019851312296141, guid: 3d13a177f8ffd36429c1c07a862661a8, type: 3}
   m_FallbackEnvironmentPrefab: {fileID: 7576867131100388943, guid: c7b92c392902f4043a03a64032c02fe1, type: 3}
   m_UnlockInputActionReference: {fileID: 0}
   m_MoveInputActionReference: {fileID: -893769328140606449, guid: 91616292affc1d44d9f3bba6bb8eeede, type: 3}
