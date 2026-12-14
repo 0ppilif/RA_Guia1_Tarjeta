@@ -36,7 +36,11 @@ public class ColocarCuboEnMesa : MonoBehaviour
             impactos,
             TrackableType.PlaneWithinPolygon);
 
-        if (!encontroMesa || impactos.Count == 0) return;
+        if (!encontroMesa || impactos.Count == 0)
+        {
+            Debug.Log("RA: El toque no coincide con un plano");
+            return;
+        }
 
         Pose pose = impactos[0].pose;
         Vector3 centro = pose.position + Vector3.up * (tamanoCubo / 2f);
@@ -45,10 +49,12 @@ public class ColocarCuboEnMesa : MonoBehaviour
         {
             cuboActual = Instantiate(cuboPrefab, centro, Quaternion.identity);
             cuboActual.transform.localScale = Vector3.one * tamanoCubo;
+            Debug.Log("RA: Cubo creado");
         }
         else
         {
             cuboActual.transform.position = centro;
+            Debug.Log("RA: Cubo reposicionado");
         }
     }
 }

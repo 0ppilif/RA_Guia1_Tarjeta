@@ -1,13 +1,14 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// Asignar al objeto raiz del PREFAB TableroBatalla (junto a ControlAtaqueCastillo).
+// Asignar al objeto raiz del PREFAB TableroOperacionBomba, variante de
+// TableroBatalla que agrega el deposito (junto a ControlAtaqueCastillo).
 // Cada llamada a DejarBomba() crea una bomba NUEVA en el deposito del jugador,
 // la lleva en arco hasta el destino junto al castillo enemigo y la deja ahi.
+// Se acciona solo con el boton "Dejar bomba" (ColocarTableroEnMesa.DejarBomba).
 public class ControlOperacionBomba : MonoBehaviour
 {
-    [Header("Deposito y destino (hijos de TableroBatalla)")]
+    [Header("Deposito y destino (hijos del tablero)")]
     [SerializeField] private GameObject bombaPrefab;
     [SerializeField] private Transform puntoSalidaBomba;
     [SerializeField] private Transform puntoDestinoBomba;
@@ -21,20 +22,17 @@ public class ControlOperacionBomba : MonoBehaviour
     [SerializeField] private int columnas = 3;
     [SerializeField] private int filas = 2;
     [SerializeField] private float alturaCapa = 0.04f;
+    [SerializeField] private int capasMaximas = 2;
 
     private int bombasCreadas;
 
     public int BombasCreadas => bombasCreadas;
 
-    private void Update()
-    {
-        // PC: B deja una bomba (igual que T ataca en ControlAtaqueCastillo).
-        if (Keyboard.current != null &&
-            Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            DejarBomba();
-        }
-    }
+    // Capacidad de la zona de destino: columnas x filas x capas (3 x 2 x 2 = 12).
+    public int MaximoBombas =>
+        Mathf.Max(1, columnas) * Mathf.Max(1, filas) * Mathf.Max(1, capasMaximas);
+
+    public bool ZonaLlena => bombasCreadas >= MaximoBombas;
 
     public bool DejarBomba()
     {
@@ -42,6 +40,13 @@ public class ControlOperacionBomba : MonoBehaviour
             puntoDestinoBomba == null)
         {
             Debug.LogError("BOMBA: Asigna Bomba Prefab, Punto Salida y Punto Destino.");
+            return false;
+        }
+
+        // Sin limite las bombas formarian una torre infinita junto al castillo.
+        if (ZonaLlena)
+        {
+            Debug.Log("BOMBA: Zona de destino llena (" + MaximoBombas + " bombas).");
             return false;
         }
 

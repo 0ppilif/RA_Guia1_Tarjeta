@@ -208,15 +208,23 @@ public class ColocarTableroEnMesa : MonoBehaviour
             return;
         }
 
-        if (controladorBombas.DejarBomba())
+        if (controladorBombas.ZonaLlena)
+        {
+            Mensaje("Zona de destino llena: " +
+                    controladorBombas.BombasCreadas + " bombas en el tablero.");
+        }
+        else if (controladorBombas.DejarBomba())
         {
             Mensaje("Bomba enviada. Total en el tablero: " +
-                    controladorBombas.BombasCreadas);
+                    controladorBombas.BombasCreadas + " de " +
+                    controladorBombas.MaximoBombas);
         }
         else
         {
             Mensaje("No se pudo crear la bomba.");
         }
+
+        ActualizarInterfaz();
     }
 
     // Detectar solamente el area de cada boton
@@ -272,10 +280,12 @@ public class ColocarTableroEnMesa : MonoBehaviour
                 tableroActual != null && tableroBloqueado;
         }
 
-        // OPERACION BOMBA: disponible apenas existe el tablero.
+        // OPERACION BOMBA: disponible apenas existe el tablero,
+        // hasta que la zona de destino se llena.
         if (botonDejarBomba != null)
         {
-            botonDejarBomba.interactable = tableroActual != null;
+            botonDejarBomba.interactable = tableroActual != null &&
+                (controladorBombas == null || !controladorBombas.ZonaLlena);
         }
 
         if (etiquetaBloqueo != null)

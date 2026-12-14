@@ -2004,7 +2004,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ColocarTableroEnMesa
   raycastManager: {fileID: 74472504}
   planeManager: {fileID: 74472505}
-  tableroPrefab: {fileID: 261604413449219838, guid: c13b90cfe9c18db43956ba8821b54836, type: 3}
+  tableroPrefab: {fileID: 6958464008514320881, guid: 1aa88073e3785594ba7e9abd1646db7b, type: 3}
   botonBloquear: {fileID: 151304287}
   botonAtacar: {fileID: 994130112}
   botonDejarBomba: {fileID: 1661803019}
